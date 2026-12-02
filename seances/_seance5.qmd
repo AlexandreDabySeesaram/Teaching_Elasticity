@@ -128,7 +128,11 @@ $$
 $$
 c'est le **théorème de l'énergie complémentaire** (@eq-thm-energie-complementaire).
 
-Réciproquement, si $\hat{\sig} \in \mathrm{SA}$ minimise $\widehat{W}$, alors $\widehat{W}(\hat{\sig}) = \widehat{W}(\sig)$ et $\Psi(\vv{u}, \hat{\sig}) = W(\vv{u}) + \widehat{W}(\sig) = \Psi(\vv{u}, \sig) = 0$. Donc $\hat{\sig} = \Cel : \eps(\vv{u}) = \sig$.
+Réciproquement, soit $\hat{\sig} \in \mathrm{SA}$ un minimiseur quelconque de $\widehat{W}$. Comme $\sig$ en est aussi un, ils ont la même énergie, $\widehat{W}(\hat{\sig}) = \widehat{W}(\sig)$, d'où
+$$
+\Psi(\vv{u}, \hat{\sig}) = W(\vv{u}) + \widehat{W}(\hat{\sig}) = W(\vv{u}) + \widehat{W}(\sig) = \Psi(\vv{u}, \sig) = 0 .
+$$
+$\Psi = 0$ impose $\hat{\sig} = \Cel : \eps(\vv{u}) = \sig$ : le minimiseur est unique, c'est la solution.
 :::
 
 ### Encadrement de la solution {#sec-encadrement-solution}
