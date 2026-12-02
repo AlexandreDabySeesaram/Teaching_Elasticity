@@ -1,0 +1,33 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,patterns,calc}
+% Charte ENSTA
+\definecolor{nuit}{HTML}{190F3C}\definecolor{bleu}{HTML}{3746FF}
+\definecolor{bleuclair}{HTML}{9BA3FF}\definecolor{corailf}{HTML}{D6455A}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,>={Straight Barb[length=5pt]},
+  cote/.style={<->,nuit,thin}]
+  \def\L{2.6}\def\H{3.4}
+  % encastrement en x3 = 0
+  \fill[pattern=north east lines,pattern color=nuit] (-\L/2-0.45,-0.35) rectangle (\L/2+0.45,0);
+  \draw[very thick,nuit] (-\L/2-0.45,0) -- (\L/2+0.45,0);
+  % bloc
+  \draw[thick,nuit,fill=bleuclair!18] (-\L/2,0) rectangle (\L/2,\H);
+  % plateau rigide collé en x3 = H
+  \draw[thick,nuit,fill=bleuclair!55] (-\L/2-0.45,\H) rectangle (\L/2+0.45,\H+0.28);
+  % déplacement imposé
+  \draw[->,very thick,corailf] (0,\H+0.28) -- (0,\H+1.15) node[right] {$U\,\underline{e}_3$};
+  % repère
+  \draw[->,line width=1.3pt,bleu] (0,0) -- (1.0,0) node[above right=-1pt] {$\underline{e}_1$};
+  \draw[->,line width=1.3pt,bleu] (0,0) -- (0,1.0) node[left] {$\underline{e}_3$};
+  \fill[nuit] (0,0) circle (0.04);
+  \node[nuit,anchor=north] at (0,-0.4) {$O$};
+  % cotes
+  \draw[cote] (-\L/2,-0.95) -- (\L/2,-0.95) node[midway,below] {$L$};
+  \draw[cote] (\L/2+0.85,0) -- (\L/2+0.85,\H) node[midway,right] {$H$};
+  % bords libres
+  \node[nuit,align=center,font=\small] (bl) at (-\L/2-1.1,\H/2) {bord\\libre};
+  \draw[->,nuit,thin] (bl.east) -- (-\L/2-0.05,\H/2);
+  \node[nuit,align=center,font=\small] at (\L/2+1.75,\H+0.14) {plateau\\rigide};
+\end{tikzpicture}
+\end{document}

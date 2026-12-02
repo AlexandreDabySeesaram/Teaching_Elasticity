@@ -1,0 +1,424 @@
+*Notes manuscrites de la séance : [elasticite_2026_11_28.pdf](notes/elasticite_2026_11_28.pdf) (pages 70 et suivantes).*
+
+
+## Encadrement en énergie de la solution {#sec-encadrement}
+
+::: {.callout-note}
+### Objectif
+
+Le théorème de l'énergie potentielle (@sec-energie-potentielle) caractérise la solution en **déplacement**, parmi les champs CA. On construit ici le pendant en **contrainte**, parmi les champs SA : c'est le théorème de l'**énergie complémentaire**. Les deux théorèmes réunis permettent d'**encadrer** l'énergie de la solution exacte, et donc des grandeurs globales comme une raideur, sans connaître la solution exacte.
+:::
+
+### Énergie complémentaire d'un champ SA {#sec-energie-complementaire}
+
+::: {.callout-important}
+### Définitions
+
+Soit $\sig^{\star} \in \mathrm{SA}$. On définit :
+
+- l'**énergie élastique** (exprimée en contrainte)
+$$
+\widehat{W}_{\text{élas}}(\sig^{\star}) = \frac{1}{2}\int_\Omega \sig^{\star} : \Cel^{-1} : \sig^{\star}\,\mathrm{d}V,
+$$
+- le **travail des efforts de réaction** dans les déplacements imposés
+$$
+\widehat{W}_{\text{ext}}(\sig^{\star}) = \int_{\partial\Omega_u} \vv{u}_d\cdot\left(\sig^{\star}\,\vv{n}\right)\mathrm{d}S,
+$$
+- l'**énergie complémentaire**
+$$
+\widehat{W}(\sig^{\star}) = \widehat{W}_{\text{élas}}(\sig^{\star}) - \widehat{W}_{\text{ext}}(\sig^{\star}) .
+$$
+:::
+
+::: {.callout-tip}
+### Analogie avec le ressort
+
+Pour un ressort de raideur $k$ dont on impose l'allongement $u_d$, l'inconnue « statique » est l'effort $F$. L'énergie élastique s'écrit en fonction de l'effort, $\frac{1}{2}\,k\,u^2 = \frac{1}{2}\,\dfrac{F^2}{k}$, et l'énergie complémentaire vaut
+$$
+\widehat{E}_p(F) = \frac{1}{2}\,\frac{F^2}{k} - F\,u_d .
+$$
+Elle est minimale pour $\dfrac{\mathrm{d}\widehat{E}_p}{\mathrm{d}F} = \dfrac{F}{k} - u_d = 0$, c'est-à-dire $F = k\,u_d$ : on retrouve la loi de comportement du ressort.
+:::
+
+::: {.callout-important}
+### Théorème de l'énergie complémentaire
+
+Le champ de contrainte $\sig$ est solution du problème d'équilibre élastostatique si et seulement s'il possède la plus petite énergie complémentaire parmi tous les champs de contrainte $\sig^{\star}$ statiquement admissibles :
+$$
+\widehat{W}(\sig) \leq \widehat{W}(\sig^{\star}), \qquad \forall\,\sig^{\star} \in \mathrm{SA} .
+$$ {#eq-thm-energie-complementaire}
+:::
+
+Comme pour l'énergie potentielle (@sec-energie-potentielle), ce théorème permet de construire des **solutions approchées en contrainte** :
+
+1. on restreint la recherche à un **sous-espace simplifié** (de dimension finie, souvent) de champs admissibles $\widetilde{\mathrm{SA}} \subset \mathrm{SA}$,
+2. on minimise $\widehat{W}$ dans ce sous-espace restreint.
+
+Si la solution exacte $\sig \in \widetilde{\mathrm{SA}}$, la minimisation la trouve. Sinon, on trouve la **meilleure solution approchée** $\tilde{\sig} \in \widetilde{\mathrm{SA}}$, au sens de l'énergie complémentaire. Elle sera d'autant plus proche de la solution exacte que $\widetilde{\mathrm{SA}}$ est riche et pertinent.
+
+### Preuve par l'erreur en relation de comportement {#sec-erc}
+
+::: {.callout-important}
+### Définition : erreur en relation de comportement (ERC)
+
+Pour un couple de champs admissibles $(\vv{u}^{\star}, \sig^{\star}) \in \mathrm{CA}\times\mathrm{SA}$, on note $\eps^{\star} = \eps(\vv{u}^{\star})$ et on définit l'**erreur en relation de comportement**
+$$
+\Psi(\vv{u}^{\star}, \sig^{\star}) = \frac{1}{2}\int_\Omega \left(\sig^{\star} - \Cel : \eps^{\star}\right) : \Cel^{-1} : \left(\sig^{\star} - \Cel : \eps^{\star}\right)\mathrm{d}V \;\geq\; 0,
+$$
+positive car $\Cel^{-1}$ est défini positif. Elle mesure à quel point le couple $(\vv{u}^{\star}, \sig^{\star})$, qui vérifie déjà la cinématique et l'équilibre, viole la **loi de comportement**.
+:::
+
+::: {.callout-note collapse="false"}
+### Démonstration : $\Psi(\vv{u}^{\star}, \sig^{\star}) = W(\vv{u}^{\star}) + \widehat{W}(\sig^{\star})$
+
+Soit $(\vv{u}, \sig) \in \mathrm{CA}\times\mathrm{SA}$ le couple solution du problème d'élastostatique, et $(\vv{u}^{\star}, \sig^{\star}) \in \mathrm{CA}\times\mathrm{SA}$. On développe l'ERC, en utilisant les symétries de $\Cel$ et de $\Cel^{-1}$ :
+$$
+\begin{aligned}
+2\,\Psi(\vv{u}^{\star}, \sig^{\star})
+&= \underbrace{\int_\Omega \sig^{\star} : \Cel^{-1} : \sig^{\star}\,\mathrm{d}V}_{2\,\widehat{W}_{\text{élas}}(\sig^{\star})} -
+\int_\Omega \sig^{\star} : \eps^{\star}\,\mathrm{d}V -
+\int_\Omega \eps^{\star} : \sig^{\star}\,\mathrm{d}V +
+\underbrace{\int_\Omega \eps^{\star} : \Cel : \eps^{\star}\,\mathrm{d}V}_{2\,W_{\text{élas}}(\vv{u}^{\star})}\\
+&= 2\,\widehat{W}_{\text{élas}}(\sig^{\star}) + 2\,W_{\text{élas}}(\vv{u}^{\star}) - 2\int_\Omega \sig^{\star} : \eps^{\star}\,\mathrm{d}V .
+\end{aligned}
+$$
+On rappelle que, par symétrie de $\sig^{\star}$ puis avec $\dive(\sig^{\star}\,\vv{u}^{\star}) = \dive\sig^{\star}\cdot\vv{u}^{\star} + \sig^{\star} : \tsd{\nabla}\vv{u}^{\star}$ et le théorème de la divergence,
+$$
+\int_\Omega \sig^{\star} : \eps^{\star}\,\mathrm{d}V
+= \int_\Omega \sig^{\star} : \tsd{\nabla}\vv{u}^{\star}\,\mathrm{d}V
+= \int_{\partial\Omega} \left(\sig^{\star}\,\vv{n}\right)\cdot\vv{u}^{\star}\,\mathrm{d}S - \int_\Omega \dive\sig^{\star}\cdot\vv{u}^{\star}\,\mathrm{d}V .
+$$
+Comme $\sig^{\star} \in \mathrm{SA}$, $\dive\sig^{\star} = -\vv{f}_v$ dans $\Omega$ et $\sig^{\star}\,\vv{n} = \vv{f}_s$ sur $\partial\Omega_f$. Comme $\vv{u}^{\star} \in \mathrm{CA}$, $\vv{u}^{\star} = \vv{u}_d$ sur $\partial\Omega_u$. On sépare donc le bord en $\partial\Omega_u$ et $\partial\Omega_f$ :
+$$
+\int_\Omega \sig^{\star} : \eps^{\star}\,\mathrm{d}V
+= \int_{\partial\Omega_u} \left(\sig^{\star}\,\vv{n}\right)\cdot\vv{u}_d\,\mathrm{d}S +
+\int_{\partial\Omega_f} \vv{f}_s\cdot\vv{u}^{\star}\,\mathrm{d}S +
+\int_\Omega \vv{f}_v\cdot\vv{u}^{\star}\,\mathrm{d}V .
+$$
+En reportant, on regroupe les termes qui ne dépendent que de $\vv{u}^{\star}$ et ceux qui ne dépendent que de $\sig^{\star}$ :
+$$
+\Psi(\vv{u}^{\star}, \sig^{\star})
+= \underbrace{W_{\text{élas}}(\vv{u}^{\star}) - \left(\int_{\partial\Omega_f} \vv{f}_s\cdot\vv{u}^{\star}\,\mathrm{d}S + \int_\Omega \vv{f}_v\cdot\vv{u}^{\star}\,\mathrm{d}V\right)}_{W(\vv{u}^{\star})} +
+\underbrace{\widehat{W}_{\text{élas}}(\sig^{\star}) - \int_{\partial\Omega_u} \left(\sig^{\star}\,\vv{n}\right)\cdot\vv{u}_d\,\mathrm{d}S}_{\widehat{W}(\sig^{\star})} .
+$$
+Ainsi
+$$
+\Psi(\vv{u}^{\star}, \sig^{\star}) = W(\vv{u}^{\star}) + \widehat{W}(\sig^{\star}) \;\geq\; 0 .
+$$ {#eq-erc-decomposition}
+Comme $\Cel^{-1}$ est défini positif, on a $\Psi \geq 0$, et $\Psi = 0 \Longleftrightarrow \sig^{\star} = \Cel : \eps(\vv{u}^{\star})$ en tout point de $\Omega$. Un couple tel que $\Psi = 0$ est donc CA, SA et vérifie la loi de comportement : par le théorème d'unicité (@sec-unicite), c'est **la** solution du problème.
+
+Réciproquement, la solution $(\vv{u}, \sig)$ vérifie la loi de comportement, donc $\Psi(\vv{u}, \sig) = 0 = \min \Psi$ :
+$$
+\Psi(\vv{u}, \sig) = 0 \leq \Psi(\vv{u}^{\star}, \sig^{\star}), \qquad \forall\,(\vv{u}^{\star}, \sig^{\star}) \in \mathrm{CA}\times\mathrm{SA} .
+$$
+:::
+
+::: {.callout-note collapse="false"}
+### Découplage : les deux théorèmes
+
+Soit $(\vv{u}, \sig)$ la solution, qui minimise $\Psi$ sur $\mathrm{CA}\times\mathrm{SA}$. Pour tout $\vv{u}^{\star} \in \mathrm{CA}$, d'après @eq-erc-decomposition et $\Psi \geq 0 = \Psi(\vv{u}, \sig)$,
+$$
+\Psi(\vv{u}^{\star}, \sig) = W(\vv{u}^{\star}) + \widehat{W}(\sig) \;\geq\; W(\vv{u}) + \widehat{W}(\sig) = \Psi(\vv{u}, \sig),
+$$
+donc $W(\vv{u}^{\star}) \geq W(\vv{u})$ pour tout $\vv{u}^{\star} \in \mathrm{CA}$ : c'est le **théorème de l'énergie potentielle** (@eq-thm-energie-potentielle).
+
+De même, pour tout $\sig^{\star} \in \mathrm{SA}$, $\Psi(\vv{u}, \sig^{\star}) \geq \Psi(\vv{u}, \sig)$ donne
+$$
+\widehat{W}(\sig^{\star}) \geq \widehat{W}(\sig), \qquad \forall\,\sig^{\star} \in \mathrm{SA},
+$$
+c'est le **théorème de l'énergie complémentaire** (@eq-thm-energie-complementaire).
+
+Réciproquement, si $\hat{\sig} \in \mathrm{SA}$ minimise $\widehat{W}$, alors $\widehat{W}(\hat{\sig}) = \widehat{W}(\sig)$ et $\Psi(\vv{u}, \hat{\sig}) = W(\vv{u}) + \widehat{W}(\sig) = \Psi(\vv{u}, \sig) = 0$. Donc $\hat{\sig} = \Cel : \eps(\vv{u}) = \sig$.
+:::
+
+### Encadrement de la solution {#sec-encadrement-solution}
+
+::: {.callout-important}
+### Caractérisation de la solution
+
+Le couple $(\vv{u}, \sig) \in \mathrm{CA}\times\mathrm{SA}$ est solution si et seulement si
+$$
+W(\vv{u}) = -\widehat{W}(\sig) .
+$$
+:::
+
+*Preuve.* D'après @eq-erc-decomposition, $W(\vv{u}) + \widehat{W}(\sig) = \Psi(\vv{u}, \sig)$, qui est nulle si et seulement si la loi de comportement est vérifiée, c'est-à-dire si et seulement si $(\vv{u}, \sig)$ est la solution.
+
+::: {.callout-important}
+### Encadrement en énergie de la solution
+
+En combinant les deux théorèmes et l'identité précédente,
+$$
+-\widehat{W}(\sig^{\star}) \;\leq\; -\widehat{W}(\sig) = W(\vv{u}) \;\leq\; W(\vv{u}^{\star}), \qquad \forall\,\sig^{\star} \in \mathrm{SA}, \quad \forall\,\vv{u}^{\star} \in \mathrm{CA} .
+$$ {#eq-encadrement}
+:::
+
+::: {.callout-note}
+### Remarque : l'ERC mesure la qualité de l'encadrement
+
+Tout champ CA fournit une borne supérieure de l'énergie de la solution et tout champ SA une borne inférieure. L'écart entre les deux bornes vaut exactement
+$$
+W(\vv{u}^{\star}) - \left(-\widehat{W}(\sig^{\star})\right) = \Psi(\vv{u}^{\star}, \sig^{\star}),
+$$
+c'est-à-dire l'erreur en relation de comportement du couple. Elle se calcule sans connaître la solution exacte, ce qui en fait un estimateur d'erreur, utilisé par exemple pour vérifier la qualité d'un calcul par éléments finis.
+:::
+
+
+## Application — Encadrement de la raideur apparente {#sec-raideur-apparente}
+
+![Bloc encastré en $x_3 = 0$, auquel un plateau rigide collé en $x_3 = H$ impose le déplacement $U\,\vv{e}_3$. Les faces latérales sont libres.](figures/schema_bloc_compression){#fig-bloc-compression width=38%}
+
+::: {.callout-caution icon=false}
+### Énoncé
+
+On considère un bloc de section carrée $\Omega = \left[-\frac{L}{2}, \frac{L}{2}\right]^2 \times [0, H]$, d'aire $S = L^2$ (@fig-bloc-compression). Le matériau est élastique linéaire isotrope ($\lambda$, $\mu$, ou $E$, $\nu$) et on néglige les efforts volumiques.
+
+- **Base** ($x_3 = 0$) : encastrement.
+- **Face supérieure** ($x_3 = H$) : un plateau rigide collé impose le déplacement $U\,\vv{e}_3$.
+- **Faces latérales** ($x_1 = \pm L/2$ et $x_2 = \pm L/2$) : libres.
+
+La raideur apparente caractérise la **réponse globale** du bloc élastique.
+
+- **Effort total résultant.** L'effort vertical $F$ de réaction associé au déplacement $U$ imposé au plateau supérieur est l'intégrale des contraintes sur cette face :
+$$
+F = \int_{x_3 = H} \sigma_{33}(x_1, x_2, H)\,\mathrm{d}S .
+$$
+- **Raideur apparente $\tilde{E}$.** On définit cette raideur par le quotient
+$$
+\tilde{E} = \frac{F/S}{U/H},
+$$
+où $U/H$ est la déformation moyenne selon $\vv{e}_3$ et $F/S$ la contrainte moyenne sur la face supérieure.
+
+Dans le cas d'un essai de traction uniaxiale avec des conditions de **contact sans frottement**, la raideur apparente est exactement le module d'Young (@sec-traction). Les **conditions d'encastrement** du problème considéré vont entraîner un écart de la raideur apparente $\tilde{E}$ par rapport au module d'Young.
+
+**Encadrement de la raideur apparente**
+
+1. Écrire le problème aux limites d'élastostatique.
+2. Définir les espaces CA et SA.
+3. Établir un encadrement énergétique de la raideur apparente.
+4. Proposer une famille de champs CA et calculer l'énergie potentielle associée.
+5. En déduire une borne supérieure pour $\tilde{E}$.
+6. Proposer une famille de champs SA et calculer l'énergie complémentaire associée.
+7. En déduire une borne inférieure pour $\tilde{E}$.
+:::
+
+::: {.callout-caution collapse="true" icon=false}
+### Correction
+
+**1. Problème aux limites.**
+$$
+\left\{
+\begin{aligned}
+&\dive\sig = \vv{0}, \qquad \sig = \T\sig && \text{(équilibre)},\\
+&\eps = \tfrac{1}{2}\left(\tsd{\nabla}\vv{u} + \T\tsd{\nabla}\vv{u}\right) && \text{(compatibilité)},\\
+&\sig = 2\mu\,\eps + \lambda\,\tr(\eps)\,\Id && \text{(comportement)},\\
+&\vv{u}(x_1, x_2, 0) = \vv{0}, \qquad \vv{u}(x_1, x_2, H) = U\,\vv{e}_3,\\
+&\sig(\pm L/2, x_2, x_3)\,\vv{e}_1 = \vv{0}, \qquad \sig(x_1, \pm L/2, x_3)\,\vv{e}_2 = \vv{0} .
+\end{aligned}
+\right.
+$$
+
+**2. Espaces admissibles.** Un déplacement $\vv{u}^{\star}$ est CA si
+$$
+\vv{u}^{\star}(x_1, x_2, 0) = \vv{0}, \qquad \vv{u}^{\star}(x_1, x_2, H) = U\,\vv{e}_3 .
+$$
+Une contrainte $\sig^{\star}$ est SA si
+$$
+\dive\sig^{\star} = \vv{0}, \qquad \sig^{\star} = \T\sig^{\star}, \qquad \sig^{\star}(\pm L/2, x_2, x_3)\,\vv{e}_1 = \vv{0}, \qquad \sig^{\star}(x_1, \pm L/2, x_3)\,\vv{e}_2 = \vv{0} .
+$$
+
+**3. Encadrement énergétique.**
+
+*Énergie potentielle.* Il n'y a ni effort volumique ni effort surfacique imposé non nul ($\vv{f}_v = \vv{0}$ et $\vv{f}_s = \vv{0}$ sur les faces latérales), donc $W_{\text{ext}}(\vv{u}^{\star}) = 0$ et
+$$
+W(\vv{u}^{\star}) = W_{\text{élas}}(\vv{u}^{\star}) = \frac{1}{2}\int_\Omega \eps^{\star} : \Cel : \eps^{\star}\,\mathrm{d}V .
+$$
+
+*Énergie complémentaire.* Sur la base $\vv{u}_d = \vv{0}$, et sur la face supérieure $\vv{n} = \vv{e}_3$ et $\vv{u}_d = U\,\vv{e}_3$, donc $\vv{u}_d\cdot(\sig^{\star}\,\vv{n}) = U\,\sigma^{\star}_{33}$ :
+$$
+\begin{aligned}
+\widehat{W}(\sig^{\star}) &= \frac{1}{2}\int_\Omega \sig^{\star} : \Cel^{-1} : \sig^{\star}\,\mathrm{d}V - \int_{x_3 = H} \sigma^{\star}_{33}\,U\,\mathrm{d}S - \int_{x_3 = 0} \left(\sig^{\star}\,\vv{n}\right)\cdot\underbrace{\vv{0}}_{\vv{u}_d}\,\mathrm{d}S\\
+&= \frac{1}{2}\int_\Omega \sig^{\star} : \Cel^{-1} : \sig^{\star}\,\mathrm{d}V - \int_{x_3 = H} \sigma^{\star}_{33}\,U\,\mathrm{d}S .
+\end{aligned}
+$$
+
+*Lien avec la raideur apparente.* Soit $(\vv{u}, \sig)$ la solution exacte. Par intégration par parties, avec $\dive\sig = \vv{0}$,
+$$
+W_{\text{élas}}(\vv{u}) = \frac{1}{2}\int_\Omega \sig : \eps\,\mathrm{d}V = \frac{1}{2}\left(\int_{\partial\Omega} (\sig\,\vv{n})\cdot\vv{u}\,\mathrm{d}S - \int_\Omega \underbrace{\dive\sig}_{\vv{0}}\cdot\,\vv{u}\,\mathrm{d}V\right) .
+$$
+Sur le bord, seule la face supérieure contribue ($\vv{u} = \vv{0}$ sur la base et $\sig\,\vv{n} = \vv{0}$ sur les faces latérales), donc
+$$
+W(\vv{u}) = W_{\text{élas}}(\vv{u}) - \underbrace{W_{\text{ext}}(\vv{u})}_{=\,0} = \frac{1}{2}\int_{x_3 = H} \sigma_{33}\,U\,\mathrm{d}S = \frac{1}{2}\,U\int_{x_3 = H} \sigma_{33}\,\mathrm{d}S = \frac{1}{2}\,F\,U .
+$$
+Et $F = \tilde{E}\,S\,\dfrac{U}{H}$, donc
+$$
+W(\vv{u}) = \frac{1}{2}\,\tilde{E}\,\frac{S\,U^2}{H} = -\widehat{W}(\sig) .
+$$
+Ainsi
+$$
+\tilde{E} = \frac{2H}{S\,U^2}\,W(\vv{u}) = -\frac{2H}{S\,U^2}\,\widehat{W}(\sig),
+$$
+et l'encadrement @eq-encadrement donne
+$$
+-\frac{2H}{S\,U^2}\,\widehat{W}(\sig^{\star}) \;\leq\; \tilde{E} \;\leq\; \frac{2H}{S\,U^2}\,W(\vv{u}^{\star}), \qquad \forall\,\sig^{\star} \in \mathrm{SA}, \quad \forall\,\vv{u}^{\star} \in \mathrm{CA} .
+$$
+
+**4. Champ CA affine.** On cherche $\vv{u}^{\star} = \tsd{A}\,\vv{x} + \vv{b}$.
+
+- $\vv{u}^{\star}(x_1, x_2, 0) = \vv{0}$ pour tous $x_1, x_2$ donne $\vv{b} = \vv{0}$ et
+$$
+\left\{
+\begin{aligned}
+A_{11}\,x_1 + A_{12}\,x_2 &= 0\\
+A_{21}\,x_1 + A_{22}\,x_2 &= 0\\
+A_{31}\,x_1 + A_{32}\,x_2 &= 0
+\end{aligned}
+\right.
+\quad \forall\,x_1, x_2
+\qquad\Longrightarrow\qquad
+A_{11} = A_{12} = A_{21} = A_{22} = A_{31} = A_{32} = 0 .
+$$
+- $\vv{u}^{\star}(x_1, x_2, H) = U\,\vv{e}_3$ pour tous $x_1, x_2$ donne
+$$
+A_{13}\,H = 0, \qquad A_{23}\,H = 0, \qquad A_{33}\,H = U
+\qquad\Longrightarrow\qquad
+A_{13} = A_{23} = 0, \qquad A_{33} = \frac{U}{H} .
+$$
+
+D'où
+$$
+\vv{u}^{\star} = \frac{U}{H}\,x_3\,\vv{e}_3
+\qquad\Longrightarrow\qquad
+\eps(\vv{u}^{\star}) = \frac{U}{H}\,\vv{e}_3\otimes\vv{e}_3 .
+$$
+C'est une déformation **œdométrique** (@sec-oedometre), d'où
+$$
+W(\vv{u}^{\star}) = \int_\Omega \frac{1}{2}\,(\lambda + 2\mu)\left(\frac{U}{H}\right)^2\mathrm{d}V = \frac{1}{2}\,(\lambda + 2\mu)\left(\frac{U}{H}\right)^2 S\,H .
+$$
+
+**5. Borne supérieure.**
+$$
+\tilde{E} \leq \frac{2H}{S\,U^2}\cdot\frac{1}{2}\,(\lambda + 2\mu)\,\frac{U^2}{H^2}\,S\,H
+\qquad\Longrightarrow\qquad
+\tilde{E} \leq \lambda + 2\mu .
+$$
+
+**6. Champ SA constant.** On postule $\sig^{\star}$ constant.
+
+- $\dive\sig^{\star} = \vv{0}$ est vérifié.
+- $\sig^{\star}\,(\pm\vv{e}_1) = \vv{0}$ donne $\sigma^{\star}_{11} = \sigma^{\star}_{12} = \sigma^{\star}_{13} = 0$.
+- $\sig^{\star}\,(\pm\vv{e}_2) = \vv{0}$ donne $\sigma^{\star}_{21} = \sigma^{\star}_{22} = \sigma^{\star}_{23} = 0$.
+
+Par symétrie, il ne reste que
+$$
+\sig^{\star} = \sigma^{\star}\,\vv{e}_3\otimes\vv{e}_3 ,
+$$
+un état de **traction simple** (@sec-traction). Avec la loi de comportement inversée $\Cel^{-1} : \sig = \frac{1+\nu}{E}\,\sig - \frac{\nu}{E}\,\tr(\sig)\,\Id$ (@sec-inversion),
+$$
+\widehat{W}_{\text{élas}}(\sig^{\star}) = \int_\Omega \frac{1}{2}\left(\frac{1+\nu}{E}\,\sig^{\star} : \sig^{\star} - \frac{\nu}{E}\left(\tr\sig^{\star}\right)^2\right)\mathrm{d}V
+= \int_\Omega \frac{1}{2}\left(\frac{1+\nu}{E} - \frac{\nu}{E}\right)\sigma^{\star 2}\,\mathrm{d}V
+= \frac{S\,H}{2E}\,\sigma^{\star 2},
+$$
+$$
+\widehat{W}_{\text{ext}}(\sig^{\star}) = U\int_{x_3 = H} \sigma^{\star}\,\mathrm{d}S = U\,S\,\sigma^{\star} ,
+$$
+d'où
+$$
+\widehat{W}(\sig^{\star}) = \frac{S\,H}{2E}\,\sigma^{\star 2} - U\,S\,\sigma^{\star} .
+$$
+
+**7. Borne inférieure.** On choisit la meilleure valeur de $\sigma^{\star}$, celle qui minimise $\widehat{W}$ :
+$$
+\frac{\partial\widehat{W}}{\partial\sigma^{\star}} = \frac{S\,H}{E}\,\sigma^{\star} - U\,S = 0
+\qquad\Longrightarrow\qquad
+\sigma^{\star} = E\,\frac{U}{H}
+\qquad\Longrightarrow\qquad
+\widehat{W} = -\frac{1}{2}\,E\,\frac{S\,U^2}{H} .
+$$
+Donc
+$$
+\tilde{E} \geq -\frac{2H}{S\,U^2}\left(-\frac{1}{2}\,E\,\frac{S\,U^2}{H}\right) = E .
+$$
+
+D'où l'encadrement
+$$
+\boxed{E \;\leq\; \tilde{E} \;\leq\; \lambda + 2\mu .}
+$$
+
+Les deux bornes ont un sens physique clair. La borne inférieure est la raideur en **traction simple**, où les faces latérales se contractent librement. La borne supérieure est le **module œdométrique**, où toute contraction latérale est empêchée. L'encastrement des faces haute et basse gêne la contraction latérale près des plateaux seulement : le bloc réel est entre ces deux situations.
+:::
+
+### Comparaison avec une solution éléments finis {#sec-raideur-fem}
+
+Pour situer la raideur apparente exacte dans l'encadrement, on la calcule par éléments finis (hexaèdres à 8 nœuds, maillage $8\times 8\times 8$) pour différents élancements $H/L$. La solution éléments finis est elle-même un champ CA. Elle donne donc aussi une **borne supérieure** de $\tilde{E}$, qui se rapproche de la valeur exacte quand on raffine le maillage.
+
+```{python}
+#| label: fem-raideur
+#| code-summary: "Afficher le code éléments finis 3D (numpy)"
+
+def raideur_apparente(H, L=1.0, E=1.0, nu=0.3, n=8):
+    """Raideur apparente E~ = (F/S)/(U/H) du bloc, n x n x n hexaèdres à 8 nœuds."""
+    lam, mu = E * nu / ((1 + nu) * (1 - 2 * nu)), E / (2 * (1 + nu))
+    # Loi de Hooke en notation de Voigt (cisaillements en 2 eps_ij)
+    C = lam * np.outer([1, 1, 1, 0, 0, 0], [1, 1, 1, 0, 0, 0]) + mu * np.diag([2, 2, 2, 1, 1, 1])
+
+    # Matrice de rigidité élémentaire : tous les éléments sont identiques
+    h = np.array([L / n, L / n, H / n])                          # taille d'un élément
+    xi = np.array([[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+                   [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]])   # nœuds de l'élément de référence
+    g = 1 / np.sqrt(3)
+    Ke = np.zeros((24, 24))
+    for p in np.array(np.meshgrid([-g, g], [-g, g], [-g, g])).reshape(3, -1).T:   # 2x2x2 points de Gauss
+        dN = xi * np.prod(1 + xi * p, axis=1)[:, None] / (1 + xi * p) / 8 * 2 / h   # gradients des N_a
+        B = np.zeros((6, 24))
+        for a, (bx, by, bz) in enumerate(dN):
+            B[:, 3*a:3*a+3] = [[bx, 0, 0], [0, by, 0], [0, 0, bz],
+                               [0, bz, by], [bz, 0, bx], [by, bx, 0]]
+        Ke += B.T @ C @ B * np.prod(h) / 8
+
+    # Maillage régulier et assemblage
+    num = np.arange((n + 1)**3).reshape(n + 1, n + 1, n + 1)     # num[k, j, i] : nœud (x_i, y_j, z_k)
+    i, j, k = [t.ravel() for t in np.meshgrid(range(n), range(n), range(n), indexing="ij")]
+    noeuds = np.stack([num[k + dk, j + dj, i + di] for di, dj, dk in (xi + 1) // 2], axis=1)
+    ddl = (3 * noeuds[:, :, None] + np.arange(3)).reshape(-1, 24)
+    K = np.zeros((3 * num.size, 3 * num.size))
+    np.add.at(K, (ddl[:, :, None], ddl[:, None, :]), Ke)
+
+    # Conditions aux limites : u = 0 en x3 = 0, u = U e3 en x3 = H (U = 1)
+    bas, haut = num[0].ravel(), num[-1].ravel()
+    imposes = np.concatenate([3 * bas + c for c in range(3)] + [3 * haut + c for c in range(3)])
+    libres = np.setdiff1d(np.arange(K.shape[0]), imposes)
+    u = np.zeros(K.shape[0])
+    u[3 * haut + 2] = 1.0
+    u[libres] = np.linalg.solve(K[np.ix_(libres, libres)], -K[np.ix_(libres, imposes)] @ u[imposes])
+
+    F = (K @ u)[3 * haut + 2].sum()                               # réaction verticale sur le plateau
+    return (F / L**2) / (1.0 / H)
+
+nu = 0.3
+elancements = np.array([0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0])
+E_fem = np.array([raideur_apparente(H, nu=nu) for H in elancements])
+borne_sup = (1 - nu) / ((1 + nu) * (1 - 2 * nu))                  # (lambda + 2 mu) / E
+```
+
+```{python}
+#| label: fig-raideur-apparente
+#| fig-cap: "Raideur apparente $\\tilde{E}/E$ du bloc en fonction de son élancement $H/L$ ($\\nu = 0{,}3$) : solution éléments finis (points) et bornes énergétiques $E \\leq \\tilde{E} \\leq \\lambda + 2\\mu$. Un bloc trapu, très gêné latéralement, s'approche du module œdométrique et un bloc élancé du module d'Young."
+
+fig = go.Figure()
+fig.add_hrect(y0=1, y1=borne_sup, fillcolor=COULEURS[3], opacity=0.15, line_width=0)
+fig.add_trace(go.Scatter(x=[elancements[0], elancements[-1]], y=[borne_sup] * 2, mode="lines",
+                         line=dict(color=COULEURS[2], dash="dash", width=2),
+                         name="borne supérieure (λ + 2μ, champ CA affine)"))
+fig.add_trace(go.Scatter(x=[elancements[0], elancements[-1]], y=[1, 1], mode="lines",
+                         line=dict(color=CORAIL_FONCE, dash="dash", width=2),
+                         name="borne inférieure (E, champ SA constant)"))
+fig.add_trace(go.Scatter(x=elancements, y=E_fem, mode="lines+markers",
+                         line=dict(color=COULEURS[0], width=2.5), marker=dict(size=8),
+                         name="éléments finis (8 × 8 × 8 hexaèdres)"))
+fig.update_layout(height=480, xaxis_title="élancement H / L", yaxis_title="Ẽ / E",
+                  xaxis_type="log", xaxis_tickvals=[0.1, 0.2, 0.5, 1, 2, 5], yaxis_range=[0.95, borne_sup + 0.08],
+                  legend=dict(orientation="h", x=0.5, xanchor="center", y=-0.22, yanchor="top"),
+                  margin=dict(l=60, r=20, t=20, b=40))
+fig.show()
+```

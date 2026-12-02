@@ -7,6 +7,7 @@ format:
       - "notes/elasticite_2026_10_22.pdf"
       - "notes/elasticite_2026_11_06.pdf"
       - "notes/elasticite_2026_11_20.pdf"
+      - "notes/elasticite_2026_11_28.pdf"
   pdf:
     output-file: elasticite.pdf
 ---
@@ -82,3 +83,7 @@ CORAIL_FONCE = "#d6455a"
 # Séance 4 — Méthodes énergétiques : travaux virtuels et énergie potentielle {#sec-seance4}
 
 {{< include seances/_seance4.qmd >}}
+
+# Séance 5 — Méthodes énergétiques : énergie complémentaire et encadrement {#sec-seance5}
+
+{{< include seances/_seance5.qmd >}}
