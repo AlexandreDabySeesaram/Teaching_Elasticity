@@ -1,0 +1,48 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,patterns,calc,angles,quotes}
+% Charte ENSTA
+\definecolor{nuit}{HTML}{190F3C}\definecolor{bleu}{HTML}{3746FF}
+\definecolor{bleuclair}{HTML}{9BA3FF}\definecolor{corailf}{HTML}{D6455A}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,>={Straight Barb[length=5pt]},
+  cote/.style={<->,nuit,thin}]
+  \def\h{3.2}\def\t{0.8}
+  \coordinate (O) at (0,0); \coordinate (A) at (0,-\h); \coordinate (B) at (\t*\h,-\h);
+  % eau
+  \fill[bleu!10] (-2.6,0) rectangle (0,-\h);
+  \draw[bleu,thick] (-2.6,0) -- (0,0);
+  \foreach \x in {-2.4,-1.9,-1.4} \draw[bleu] (\x,-0.12) -- (\x+0.3,-0.12);
+  \node[bleu] at (-1.9,-0.45) {$\rho_f$};
+  % pression hydrostatique sur OA
+  \draw[corailf,thin] (0,0) -- (-1.3,-\h);
+  \foreach \k in {1,...,6} {
+    \pgfmathsetmacro{\y}{-\k*\h/6.5}
+    \pgfmathsetmacro{\l}{-\y*1.3/\h}
+    \draw[->,corailf,thick] (-\l,\y) -- (-0.03,\y);
+  }
+  \node[corailf,anchor=east] at (-1.35,-\h+0.25) {$p = \rho_f\,g\,x_1$};
+  % sol encastré
+  \fill[pattern=north east lines,pattern color=nuit] (-2.6,-\h-0.35) rectangle (\t*\h+1,-\h);
+  \draw[very thick,nuit] (-2.6,-\h) -- (\t*\h+1,-\h);
+  % barrage
+  \draw[thick,nuit,fill=bleuclair!25] (O) -- (A) -- (B) -- cycle;
+  \node[nuit] at (0.75,-\h+0.75) {$\rho,\ \lambda,\ \mu$};
+  \pic[draw,nuit,"$\alpha$",angle radius=0.75cm,angle eccentricity=1.3] {angle=A--O--B};
+  % points
+  \node[nuit,anchor=south east] at (O) {$O$};
+  \node[nuit,anchor=south west] at (A) {$A$};
+  \node[nuit,anchor=south west] at (B) {$B$};
+  % repère
+  \begin{scope}[shift={(4.3,-0.3)}]
+    \fill[nuit] (0,0) circle (0.04) node[above left] {$O$};
+    \draw[->,line width=1.3pt,bleu] (0,0) -- (0.9,0) node[right] {$\underline{e}_2$};
+    \draw[->,line width=1.3pt,bleu] (0,0) -- (0,-0.9) node[below] {$\underline{e}_1$};
+  \end{scope}
+  % pesanteur
+  \draw[->,thick,nuit] (4.3,-1.9) -- (4.3,-2.8) node[right] {$\underline{g}$};
+  % cote
+  \draw[cote] (\t*\h+0.6,0) -- (\t*\h+0.6,-\h) node[midway,right] {$h$};
+  \draw[nuit,densely dotted] (0,0) -- (\t*\h+0.75,0);
+\end{tikzpicture}
+\end{document}

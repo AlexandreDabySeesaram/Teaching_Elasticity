@@ -1,4 +1,4 @@
-*Notes manuscrites de la séance : [elasticite_2026_11_28.pdf](notes/elasticite_2026_11_28.pdf) (pages 70 et suivantes).*
+*Notes manuscrites de la séance : [elasticite_2026_11_28.pdf](notes/elasticite_2026_11_28.pdf) (pages 73 et suivantes).*
 
 
 ## Encadrement en énergie de la solution {#sec-encadrement}

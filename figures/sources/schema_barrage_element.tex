@@ -1,0 +1,19 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,patterns}
+\definecolor{nuit}{HTML}{190F3C}\definecolor{bleu}{HTML}{3746FF}
+\definecolor{bleuclair}{HTML}{9BA3FF}\definecolor{corailf}{HTML}{D6455A}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,>={Straight Barb[length=5pt]}]
+  \def\h{2.6}\def\t{0.8}
+  \fill[pattern=north east lines,pattern color=nuit] (-0.4,-\h-0.3) rectangle (\t*\h+0.4,-\h);
+  \draw[thick,nuit,fill=bleuclair!25] (0,0) -- (0,-\h) -- (\t*\h,-\h) -- cycle;
+  \fill[corailf] (0,0) circle (0.07);
+  \fill[nuit] (0,-\h) circle (0.07); \fill[nuit] (\t*\h,-\h) circle (0.07);
+  \node[corailf,anchor=south] at (0,0.05) {$(3) : \ \underline{q} = (q_1, q_2)$};
+  \node[nuit,anchor=south east] at (-0.05,-\h+0.05) {$(1) : \underline{0}$};
+  \node[nuit,anchor=south west] at (\t*\h+0.05,-\h+0.05) {$(2) : \underline{0}$};
+  \fill[nuit] (0.55,-1.75) circle (0.04) node[right] {$\underline{x}$};
+  \node[nuit,align=left,font=\small] at (1.95,-0.55) {$\underline{u}^{\star}(\underline{x}) = N_3(\underline{x})\,\underline{q}$\\[2pt]$N_3 = 1 - x_1/h$};
+\end{tikzpicture}
+\end{document}
